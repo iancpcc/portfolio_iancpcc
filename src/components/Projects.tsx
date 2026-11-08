@@ -37,33 +37,204 @@ function ChatVisual() {
   );
 }
 
-/** Mini gráfico de importancia de variables (estilo SHAP) */
-function ChartVisual() {
-  const bars = [
-    { k: "ingresos", v: 92 },
-    { k: "historial", v: 78 },
-    { k: "deuda/ingreso", v: 64 },
-    { k: "antigüedad", v: 41 },
-    { k: "edad", v: 27 },
+const ease = [0.22, 1, 0.36, 1] as const;
+const inView = { once: true, margin: "-40px" } as const;
+
+function Frame({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <div className={clsx("bg-grid relative flex size-full min-h-60 flex-col justify-center p-6 [mask-image:none] md:p-8", className)} aria-hidden>
+      <div className="absolute top-1/2 left-1/2 size-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-3xl" />
+      <div className="relative">{children}</div>
+    </div>
+  );
+}
+
+/** Mini dashboard financiero: KPIs + gauge + barras vs. segmento */
+function DashboardVisual() {
+  const kpis = [
+    { k: "Morosidad", v: "4,8%", d: "-0,6 pp", good: true },
+    { k: "Liquidez", v: "21,3%", d: "+1,2 pp", good: true },
+    { k: "ROE", v: "6,1%", d: "-0,3 pp", good: false },
+  ];
+  const bars = [62, 74, 58, 81, 69, 88];
+  return (
+    <Frame className="min-h-72">
+      <div className="mb-3 grid grid-cols-3 gap-2.5">
+        {kpis.map((k, i) => (
+          <motion.div
+            key={k.k}
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={inView}
+            transition={{ delay: 0.1 + i * 0.1, ease }}
+            className="rounded-xl border border-line bg-surface/90 p-3"
+          >
+            <p className="font-mono text-[10px] uppercase tracking-wider text-muted">{k.k}</p>
+            <p className="font-display text-lg font-semibold md:text-xl">{k.v}</p>
+            <p className={clsx("text-[10px]", k.good ? "text-emerald-400" : "text-rose-400")}>{k.d} vs segmento</p>
+          </motion.div>
+        ))}
+      </div>
+      <div className="grid grid-cols-[1fr_1.6fr] gap-2.5">
+        <div className="flex flex-col items-center justify-center rounded-xl border border-line bg-surface/90 p-3">
+          <svg viewBox="0 0 100 56" className="w-full max-w-28">
+            <path d="M10 50 A40 40 0 0 1 90 50" fill="none" stroke="rgb(255 255 255 / 0.08)" strokeWidth="9" strokeLinecap="round" />
+            <motion.path
+              d="M10 50 A40 40 0 0 1 90 50"
+              fill="none"
+              stroke="url(#g)"
+              strokeWidth="9"
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              whileInView={{ pathLength: 0.72 }}
+              viewport={inView}
+              transition={{ duration: 1.2, ease, delay: 0.3 }}
+            />
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0" stopColor="var(--color-accent)" />
+                <stop offset="1" stopColor="var(--color-accent-2)" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <p className="mt-1 font-mono text-[10px] text-muted">solvencia</p>
+        </div>
+        <div className="flex h-28 items-end gap-1.5 rounded-xl border border-line bg-surface/90 p-3">
+          {bars.map((h, i) => (
+            <motion.div
+              key={i}
+              className="flex-1 rounded-t bg-gradient-to-t from-accent/40 to-accent"
+              initial={{ height: 0 }}
+              whileInView={{ height: `${h}%` }}
+              viewport={inView}
+              transition={{ delay: 0.3 + i * 0.07, duration: 0.7, ease }}
+            />
+          ))}
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+/** Ranking de candidatos con puntuación de matching y checkpoint humano */
+function MatchVisual() {
+  const c = [
+    { n: "Candidata A", s: 92 },
+    { n: "Candidato B", s: 81 },
+    { n: "Candidata C", s: 67 },
   ];
   return (
-    <div className="bg-grid relative flex size-full min-h-56 flex-col justify-center gap-3 p-6 [mask-image:none] md:p-8" aria-hidden>
-      <p className="font-mono text-[10px] uppercase tracking-widest text-muted">feature importance</p>
-      {bars.map((b, i) => (
-        <div key={b.k} className="flex items-center gap-3">
-          <span className="w-24 shrink-0 text-right font-mono text-[11px] text-muted">{b.k}</span>
-          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/5">
-            <motion.div
-              className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2"
-              initial={{ width: 0 }}
-              whileInView={{ width: `${b.v}%` }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 + i * 0.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            />
-          </div>
+    <Frame>
+      <p className="mb-3 font-mono text-[10px] uppercase tracking-widest text-muted">matching · Senior Data Engineer</p>
+      <div className="space-y-2">
+        {c.map((x, i) => (
+          <motion.div
+            key={x.n}
+            initial={{ opacity: 0, x: -12 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={inView}
+            transition={{ delay: 0.15 + i * 0.12, ease }}
+            className="flex items-center gap-3 rounded-xl border border-line bg-surface/90 px-3 py-2"
+          >
+            <span className="flex size-7 items-center justify-center rounded-full bg-white/5 font-mono text-[10px] text-muted">{x.n.slice(-1)}</span>
+            <span className="flex-1 text-xs">{x.n}</span>
+            <div className="h-1.5 w-16 overflow-hidden rounded-full bg-white/5">
+              <motion.div
+                className="h-full bg-gradient-to-r from-accent to-accent-2"
+                initial={{ width: 0 }}
+                whileInView={{ width: `${x.s}%` }}
+                viewport={inView}
+                transition={{ delay: 0.3 + i * 0.12, duration: 0.8, ease }}
+              />
+            </div>
+            <span className="w-7 text-right font-mono text-xs text-accent">{x.s}</span>
+          </motion.div>
+        ))}
+      </div>
+      <motion.p
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={inView}
+        transition={{ delay: 0.9 }}
+        className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 px-2.5 py-1 text-[10px] text-emerald-300"
+      >
+        ● Pendiente de validación humana
+      </motion.p>
+    </Frame>
+  );
+}
+
+/** Pregunta → respuesta con cita a la normativa */
+function RagVisual() {
+  return (
+    <Frame>
+      <motion.p
+        initial={{ opacity: 0, y: 8 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={inView}
+        transition={{ delay: 0.1 }}
+        className="mb-2.5 ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-accent px-3.5 py-2 text-xs text-bg"
+      >
+        ¿Qué plazo tengo para reportar una operación inusual a la UAFE?
+      </motion.p>
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={inView}
+        transition={{ delay: 0.6 }}
+        className="max-w-[90%] rounded-2xl rounded-bl-sm border border-line bg-surface/90 px-3.5 py-2.5 text-xs leading-relaxed"
+      >
+        Según la normativa vigente, el reporte debe enviarse dentro del plazo establecido tras detectar la operación…
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {["Res. UAFE · art. 12", "Manual PLA · 4.3"].map((c) => (
+            <span key={c} className="rounded-md border border-accent/30 bg-accent/10 px-1.5 py-0.5 font-mono text-[10px] text-accent">
+              {c}
+            </span>
+          ))}
         </div>
-      ))}
-    </div>
+      </motion.div>
+    </Frame>
+  );
+}
+
+/** Fases del pipeline de MLOps */
+function PipelineVisual() {
+  const steps = ["Datos", "Experimentos", "Gobierno", "Docker", "CI/CD", "Deploy", "Monitor"];
+  return (
+    <Frame>
+      <p className="mb-4 font-mono text-[10px] uppercase tracking-widest text-muted">models:/credit-risk@champion</p>
+      <ol className="flex flex-wrap items-center gap-1.5">
+        {steps.map((s, i) => (
+          <motion.li
+            key={s}
+            initial={{ opacity: 0, scale: 0.8 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={inView}
+            transition={{ delay: 0.1 + i * 0.1, ease }}
+            className="flex items-center gap-1.5"
+          >
+            <span
+              className={clsx(
+                "rounded-lg border px-2.5 py-1.5 font-mono text-[11px]",
+                i < 4 ? "border-accent/40 bg-accent/10 text-accent" : "border-line bg-surface/90 text-muted",
+              )}
+            >
+              {i + 1}. {s}
+            </span>
+            {i < steps.length - 1 && <span className="text-muted/50">→</span>}
+          </motion.li>
+        ))}
+      </ol>
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={inView}
+        transition={{ delay: 1 }}
+        className="mt-4 rounded-lg border border-line bg-surface/90 px-3 py-2 font-mono text-[11px] text-muted"
+      >
+        <span className="text-emerald-400">POST</span> /predict → <span className="text-fg">{"{ \"pd\": 0.07, \"decision\": \"aprobar\" }"}</span>
+      </motion.div>
+    </Frame>
   );
 }
 
@@ -111,10 +282,10 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
               project.imageFit === "contain" ? "object-contain p-8" : "object-cover object-top",
             )}
           />
-        ) : project.visual === "chat" ? (
-          <ChatVisual />
         ) : (
-          <ChartVisual />
+          { chat: <ChatVisual />, dashboard: <DashboardVisual />, match: <MatchVisual />, rag: <RagVisual />, pipeline: <PipelineVisual /> }[
+            project.visual ?? "chat"
+          ]
         )}
       </div>
 
@@ -146,9 +317,9 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
 export default function Projects() {
   return (
     <Section id="proyectos" index="03" eyebrow="Proyectos" title="Cosas que he construido">
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2">
         {projects.map((p, i) => (
-          <Reveal key={p.title} delay={i === 0 ? 0 : ((i - 1) % 3) * 0.08} className={i === 0 ? "md:col-span-3" : undefined}>
+          <Reveal key={p.title} delay={i === 0 ? 0 : ((i - 1) % 2) * 0.08} className={i === 0 ? "md:col-span-2" : undefined}>
             <ProjectCard project={p} featured={i === 0} />
           </Reveal>
         ))}

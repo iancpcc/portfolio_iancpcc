@@ -16,10 +16,10 @@ export const profile = {
   cv: null as string | null,
   roles: ["aplicaciones web", "productos SaaS", "soluciones de datos", "productos con IA"],
   intro:
-    "Ingeniero en Sistemas y MSc en Big Data & Data Science. Construyo productos de principio a fin: interfaces cuidadas, APIs robustas y datos que se convierten en decisiones.",
+    "Ingeniero en Sistemas y MSc en Big Data & Data Science. Construyo productos de principio a fin: interfaces cuidadas, APIs robustas, modelos de ML en producción y asistentes con IA generativa.",
   about: [
     "Llevo más de 5 años desarrollando software entre Ecuador y España: desde apps multiplataforma y dashboards financieros hasta seguridad de bases de datos y despliegues en la nube.",
-    "Hoy combino desarrollo full stack con ingeniería de datos e IA aplicada. Me interesa construir productos útiles para negocios reales, con arquitectura limpia, buenas prácticas de calidad y accesibilidad desde el primer día.",
+    "Hoy combino desarrollo full stack con ingeniería de datos e IA aplicada: SaaS multi-tenant, RAG, MLOps con Docker y despliegues en Google Cloud. Trabajo con spec-driven development y agentes de IA como Claude Code, y cuido la calidad (SonarQube, tests, accesibilidad) desde el primer día.",
   ],
   stats: [
     { value: "5+", label: "años de experiencia" },
@@ -45,9 +45,13 @@ export const experience: Experience[] = [
     period: "Ago 2025 — Actualidad",
     location: "Madrid, España",
     current: true,
-    // TODO: añade 2-3 logros concretos (idealmente con métricas).
-    highlights: [],
-    stack: [],
+    // Consultoría en Ávoris (grupo turístico). Revisa que puedas mencionar el cliente y añade métricas si las tienes.
+    highlights: [
+      "Consultor en Ávoris: diseño y desarrollo de un ATS (reclutamiento) multi-tenant con IA — análisis de CVs, matching candidato-vacante y preselección con validación humana conforme al EU AI Act y al RGPD.",
+      "Impulso de la calidad del código: formación a los equipos de desarrollo, maquetación y diseño en SonarQube Cloud + Bitbucket y HTML semántico accesible.",
+      "Trabajo ágil con Jira y desarrollo asistido por IA (spec-driven development).",
+    ],
+    stack: ["IA generativa", "SonarQube Cloud", "Bitbucket", "Jira", "Accesibilidad"],
   },
   {
     company: "agap2 España",
@@ -105,46 +109,56 @@ export type Project = {
   /** "contain" para ilustraciones/iconos, "cover" para capturas */
   imageFit?: "cover" | "contain";
   /** Visual generado si no hay imagen */
-  visual?: "chat" | "chart";
+  visual?: "chat" | "dashboard" | "match" | "rag" | "pipeline";
   status?: string;
   link?: string;
 };
 
 export const projects: Project[] = [
   {
+    title: "Reporting financiero para cooperativas",
+    tag: "SaaS · Data",
+    status: "En producción · piloto",
+    description:
+      "Plataforma de reporting para cooperativas de ahorro y crédito reguladas por la SEPS (Ecuador). Sustituye un Power BI difícil de leer por 5 vistas orientadas a preguntas de negocio: cartera y riesgo, liquidez, rentabilidad y solidez, comparando cada entidad con su segmento. Datos públicos 2018-2026, exportación a Excel y 130+ tests automatizados. Desplegada en Google Cloud con un piloto en una cooperativa del Segmento 2.",
+    stack: ["Python", "Streamlit", "pandas", "Pytest", "Docker", "Google Cloud"],
+    visual: "dashboard",
+  },
+  {
+    title: "ATS con IA",
+    tag: "HR Tech · IA · Ávoris",
+    status: "En desarrollo",
+    description:
+      "Sistema de reclutamiento multi-tenant donde la IA es parte del flujo de decisión: análisis de CVs, matching candidato-vacante, preselección y explicación de decisiones, siempre con validación humana. Reglas de cumplimiento configurables por país (RGPD, EU AI Act, LOPDP).",
+    stack: ["LLMs", "Multi-tenant", "Human-in-the-loop", "RGPD / EU AI Act"],
+    visual: "match",
+  },
+  {
     title: "Chatbot SaaS para negocios de servicios",
     tag: "SaaS · IA",
     status: "En desarrollo",
     description:
-      "Plataforma multi-tenant para peluquerías y salones de uñas: asistente con LLM en WhatsApp Business, reservas automáticas y sincronización con Google y Apple Calendar.",
-    stack: ["LLM", "WhatsApp API", "PostgreSQL", "Arquitectura event-driven"],
+      "Asistente multi-tenant para salones de uñas y peluquerías por WhatsApp y web. Arquitectura híbrida: un wizard determinista gestiona reservas y catálogo (cero alucinaciones en precios y disponibilidad) y un LLM resuelve la conversación libre. Sincroniza las citas con Google y Apple Calendar.",
+    stack: ["FastAPI", "PostgreSQL", "SQLAlchemy", "Llama 3.3 (Groq)", "WhatsApp API", "Cloud Run", "Docker"],
     visual: "chat",
   },
   {
-    title: "Modelo de credit scoring",
-    tag: "Data Science · TFM",
+    title: "CumplirIA",
+    tag: "RegTech · RAG",
+    status: "MVP",
+    description:
+      "Copiloto de cumplimiento normativo para los oficiales de cumplimiento de cooperativas ecuatorianas (SEPS/UAFE): responde con citas a la normativa a partir de un corpus regulatorio curado y flujos especializados.",
+    stack: ["RAG", "LLMs", "LlamaIndex / LangChain", "FastAPI", "Python"],
+    visual: "rag",
+  },
+  {
+    title: "Credit risk · pipeline de MLOps",
+    tag: "ML · MLOps · TFM",
     status: "Trabajo Fin de Máster",
     description:
-      "Modelo de riesgo crediticio con pipeline de preprocesado sin fugas de datos, modelos de gradient boosting y explicabilidad con SHAP.",
-    stack: ["Python", "LightGBM", "CatBoost", "SHAP"],
-    visual: "chart",
-  },
-  {
-    title: "Barrio Seguro",
-    tag: "Móvil",
-    description:
-      "App tipo botón de pánico para la Policía: envío y recepción de alertas de auxilio con notificaciones push y mapas en tiempo real. Publicada en Play Store.",
-    stack: ["Ionic", "Node.js", "MongoDB", "Mapbox"],
-    image: "/img/bseguro.png",
-    imageFit: "contain",
-  },
-  {
-    title: "Monitor de casos COVID-19",
-    tag: "Web · Sector público",
-    description:
-      "Panel de administración con mapas de calor para el seguimiento de casos en el municipio de Ambato.",
-    stack: ["Angular", "Laravel", "Leaflet", "Mapbox"],
-    image: "/img/vinculacion.png",
+      "Modelo de riesgo crediticio llevado a producción en 7 fases: datos, experimentación, gobierno, empaquetado, CI/CD, despliegue y monitorización. Registro de modelos con alias champion y API de predicción en contenedores.",
+    stack: ["Python", "LightGBM", "SHAP", "MLflow", "FastAPI", "Docker Compose"],
+    visual: "pipeline",
   },
 ];
 
@@ -152,22 +166,32 @@ export const skills = [
   {
     area: "Frontend",
     icon: "layout",
-    items: ["Angular", "TypeScript", "React", "Next.js", "Tailwind CSS", "Ionic", "Accesibilidad (a11y)"],
+    items: ["Angular", "TypeScript", "React", "Next.js", "Tailwind CSS", "Ionic", "Streamlit", "Accesibilidad (a11y)"],
   },
   {
-    area: "Backend",
+    area: "Backend & APIs",
     icon: "server",
-    items: ["Node.js", "ASP.NET Core", "REST APIs", "JWT / OAuth2", "Firebase"],
+    items: ["Python", "FastAPI", "Node.js", "ASP.NET Core", "SQLAlchemy / Alembic", "REST", "JWT / OAuth2", "Webhooks"],
   },
   {
-    area: "Datos & IA",
+    area: "Datos & Machine Learning",
+    icon: "database",
+    items: ["pandas", "scikit-learn", "LightGBM / CatBoost", "SHAP", "MLflow", "Power BI", "PostgreSQL", "SQL Server", "MongoDB"],
+  },
+  {
+    area: "IA generativa",
     icon: "brain",
-    items: ["Python", "Machine Learning", "SHAP", "Power BI", "LLMs", "SQL Server", "PostgreSQL", "MongoDB"],
+    items: ["LLMs", "RAG", "LangChain / LlamaIndex", "Prompt engineering", "Agentes", "Claude Code"],
   },
   {
     area: "Cloud & DevOps",
     icon: "cloud",
-    items: ["AWS", "Azure", "Google Cloud", "Kubernetes", "CI/CD", "SonarQube"],
+    items: ["Docker", "Docker Compose", "Google Cloud (Cloud Run)", "AWS", "Azure", "Kubernetes", "GitHub Actions", "CI/CD"],
+  },
+  {
+    area: "Calidad & método",
+    icon: "check",
+    items: ["SonarQube", "Pytest", "Jasmine / Karma", "Spec-driven development", "Scrum / Jira", "Git"],
   },
 ] as const;
 
@@ -177,12 +201,45 @@ export const education = [
   { school: "Universidad Técnica de Ambato", degree: "Ingeniería en Sistemas Computacionales e Informáticos", period: "2016 — 2021" },
 ];
 
-export const certifications = [
-  "AWS Certified AI Practitioner",
-  "Google AI Fundamentals",
-  "Manage Kubernetes in Google Cloud",
-  "Data Science",
-  "Technical Support Fundamentals",
+export type Certification = {
+  name: string;
+  issuer: string;
+  date?: string;
+  url?: string;
+  /** Imagen oficial del badge (se muestra en la franja destacada) */
+  badge?: string;
+  featured?: boolean;
+};
+
+export const certifications: Certification[] = [
+  {
+    name: "AWS Certified AI Practitioner",
+    issuer: "Amazon Web Services",
+    url: "https://www.credly.com/badges/04e075d0-f5f8-4b68-8d8a-cf7144e09de2",
+    badge: "https://images.credly.com/images/4d4693bb-530e-4bca-9327-de07f3aa2348/linkedin_thumb_image.png",
+    featured: true,
+  },
+  {
+    name: "Manage Kubernetes in Google Cloud",
+    issuer: "Google Cloud · Skill Badge",
+    url: "https://www.credly.com/badges/ca632551-74d0-40c6-8290-a2f043f9bd88",
+    badge: "https://images.credly.com/images/20cd679d-43c3-460e-979a-8feba38eaba6/linkedin_thumb_image.png",
+    featured: true,
+  },
+  {
+    name: "Data Science & Machine Learning",
+    issuer: "Universidad San Francisco de Quito",
+    date: "Dic 2023",
+    url: "https://www.acreditta.com/credential/d26b9a21-8fcf-403a-a98a-401acaedc9f6",
+    badge: "https://assets.acreditta.com/badge_templates/images/1288_badge_template_e0ce69b1-7b72-4cc8-8971-d84909d0eb04/medium.png",
+    featured: true,
+  },
+  { name: "Google AI Fundamentals", issuer: "Google" },
+  {
+    name: "Technical Support Fundamentals",
+    issuer: "Google · Coursera",
+    url: "https://www.coursera.org/account/accomplishments/verify/MFPXHKMM4BBL",
+  },
 ];
 
 export const nav = [

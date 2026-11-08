@@ -1,20 +1,20 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Brain, Cloud, LayoutTemplate, Server } from "lucide-react";
+import { Brain, Cloud, Database, LayoutTemplate, Server, ShieldCheck } from "lucide-react";
 import { skills } from "@/data/profile";
 import { Reveal, Section } from "./ui";
 
-const icons = { layout: LayoutTemplate, server: Server, brain: Brain, cloud: Cloud } as const;
+const icons = { layout: LayoutTemplate, server: Server, database: Database, brain: Brain, cloud: Cloud, check: ShieldCheck } as const;
 
 export default function Skills() {
   return (
     <Section id="stack" index="04" eyebrow="Stack" title="Con qué trabajo">
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((group, i) => {
           const Icon = icons[group.icon];
           return (
-            <Reveal key={group.area} delay={(i % 2) * 0.08}>
+            <Reveal key={group.area} delay={(i % 3) * 0.08}>
               <div className="group h-full rounded-3xl border border-line bg-surface p-6 transition duration-300 hover:border-accent/30 md:p-8">
                 <div className="mb-6 flex items-center gap-3">
                   <span className="inline-flex size-11 items-center justify-center rounded-xl border border-line bg-surface-2 text-accent transition duration-300 group-hover:scale-110 group-hover:rotate-[-6deg]">
