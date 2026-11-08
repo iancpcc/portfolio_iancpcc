@@ -7,36 +7,6 @@ import { projects, type Project } from "@/data/profile";
 import { asset } from "@/lib/asset";
 import { Chip, Reveal, Section } from "./ui";
 
-/** Mini-mockup animado de una conversación de WhatsApp con el bot */
-function ChatVisual() {
-  const msgs = [
-    { me: false, t: "Hola 👋 ¿Tienes hueco mañana para manicura?" },
-    { me: true, t: "¡Claro! Tengo libre a las 10:30 o a las 17:00. ¿Cuál prefieres?" },
-    { me: false, t: "17:00 perfecto" },
-    { me: true, t: "Reservado ✅ Te he enviado la cita a tu calendario." },
-  ];
-  return (
-    <div className="bg-grid relative flex size-full min-h-64 flex-col justify-center gap-2.5 p-6 [mask-image:none] md:p-10" aria-hidden>
-      <div className="absolute top-1/2 left-1/2 size-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/15 blur-3xl" />
-      {msgs.map((m, i) => (
-        <motion.p
-          key={i}
-          initial={{ opacity: 0, y: 10, scale: 0.96 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.25 + i * 0.45, duration: 0.4 }}
-          className={clsx(
-            "relative max-w-[80%] rounded-2xl px-3.5 py-2 text-xs leading-snug shadow-lg md:text-sm",
-            m.me ? "self-end rounded-br-sm bg-accent text-bg" : "self-start rounded-bl-sm border border-line bg-surface text-fg",
-          )}
-        >
-          {m.t}
-        </motion.p>
-      ))}
-    </div>
-  );
-}
-
 const ease = [0.22, 1, 0.36, 1] as const;
 const inView = { once: true, margin: "-40px" } as const;
 
@@ -116,125 +86,63 @@ function DashboardVisual() {
   );
 }
 
-/** Ranking de candidatos con puntuación de matching y checkpoint humano */
-function MatchVisual() {
-  const c = [
-    { n: "Candidata A", s: 92 },
-    { n: "Candidato B", s: 81 },
-    { n: "Candidata C", s: 67 },
+/** Mini-mockup animado de una conversación de WhatsApp con el bot */
+function ChatVisual() {
+  const msgs = [
+    { me: false, t: "Hola 👋 ¿Tienes hueco mañana para manicura?" },
+    { me: true, t: "¡Claro! Tengo libre a las 10:30 o a las 17:00. ¿Cuál prefieres?" },
+    { me: false, t: "17:00 perfecto" },
+    { me: true, t: "Reservado ✅ Te he enviado la cita a tu calendario." },
   ];
   return (
-    <Frame>
-      <p className="mb-3 font-mono text-[10px] uppercase tracking-widest text-muted">matching · Senior Data Engineer</p>
-      <div className="space-y-2">
-        {c.map((x, i) => (
-          <motion.div
-            key={x.n}
-            initial={{ opacity: 0, x: -12 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={inView}
-            transition={{ delay: 0.15 + i * 0.12, ease }}
-            className="flex items-center gap-3 rounded-xl border border-line bg-surface/90 px-3 py-2"
-          >
-            <span className="flex size-7 items-center justify-center rounded-full bg-white/5 font-mono text-[10px] text-muted">{x.n.slice(-1)}</span>
-            <span className="flex-1 text-xs">{x.n}</span>
-            <div className="h-1.5 w-16 overflow-hidden rounded-full bg-white/5">
-              <motion.div
-                className="h-full bg-gradient-to-r from-accent to-accent-2"
-                initial={{ width: 0 }}
-                whileInView={{ width: `${x.s}%` }}
-                viewport={inView}
-                transition={{ delay: 0.3 + i * 0.12, duration: 0.8, ease }}
-              />
-            </div>
-            <span className="w-7 text-right font-mono text-xs text-accent">{x.s}</span>
-          </motion.div>
-        ))}
-      </div>
-      <motion.p
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={inView}
-        transition={{ delay: 0.9 }}
-        className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 px-2.5 py-1 text-[10px] text-emerald-300"
-      >
-        ● Pendiente de validación humana
-      </motion.p>
-    </Frame>
+    <div className="bg-grid relative flex size-full min-h-64 flex-col justify-center gap-2.5 p-6 [mask-image:none] md:p-10" aria-hidden>
+      <div className="absolute top-1/2 left-1/2 size-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/15 blur-3xl" />
+      {msgs.map((m, i) => (
+        <motion.p
+          key={i}
+          initial={{ opacity: 0, y: 10, scale: 0.96 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.25 + i * 0.45, duration: 0.4 }}
+          className={clsx(
+            "relative max-w-[80%] rounded-2xl px-3.5 py-2 text-xs leading-snug shadow-lg md:text-sm",
+            m.me ? "self-end rounded-br-sm bg-accent text-bg" : "self-start rounded-bl-sm border border-line bg-surface text-fg",
+          )}
+        >
+          {m.t}
+        </motion.p>
+      ))}
+    </div>
   );
 }
 
-/** Pregunta → respuesta con cita a la normativa */
-function RagVisual() {
+/** Mini gráfico de importancia de variables (estilo SHAP) */
+function ChartVisual() {
+  const bars = [
+    { k: "ingresos", v: 92 },
+    { k: "historial", v: 78 },
+    { k: "deuda/ingreso", v: 64 },
+    { k: "antigüedad", v: 41 },
+    { k: "edad", v: 27 },
+  ];
   return (
-    <Frame>
-      <motion.p
-        initial={{ opacity: 0, y: 8 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={inView}
-        transition={{ delay: 0.1 }}
-        className="mb-2.5 ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-accent px-3.5 py-2 text-xs text-bg"
-      >
-        ¿Qué plazo tengo para reportar una operación inusual a la UAFE?
-      </motion.p>
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={inView}
-        transition={{ delay: 0.6 }}
-        className="max-w-[90%] rounded-2xl rounded-bl-sm border border-line bg-surface/90 px-3.5 py-2.5 text-xs leading-relaxed"
-      >
-        Según la normativa vigente, el reporte debe enviarse dentro del plazo establecido tras detectar la operación…
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          {["Res. UAFE · art. 12", "Manual PLA · 4.3"].map((c) => (
-            <span key={c} className="rounded-md border border-accent/30 bg-accent/10 px-1.5 py-0.5 font-mono text-[10px] text-accent">
-              {c}
-            </span>
-          ))}
+    <div className="bg-grid relative flex size-full min-h-56 flex-col justify-center gap-3 p-6 [mask-image:none] md:p-8" aria-hidden>
+      <p className="font-mono text-[10px] uppercase tracking-widest text-muted">feature importance</p>
+      {bars.map((b, i) => (
+        <div key={b.k} className="flex items-center gap-3">
+          <span className="w-24 shrink-0 text-right font-mono text-[11px] text-muted">{b.k}</span>
+          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/5">
+            <motion.div
+              className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2"
+              initial={{ width: 0 }}
+              whileInView={{ width: `${b.v}%` }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 + i * 0.1, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            />
+          </div>
         </div>
-      </motion.div>
-    </Frame>
-  );
-}
-
-/** Fases del pipeline de MLOps */
-function PipelineVisual() {
-  const steps = ["Datos", "Experimentos", "Gobierno", "Docker", "CI/CD", "Deploy", "Monitor"];
-  return (
-    <Frame>
-      <p className="mb-4 font-mono text-[10px] uppercase tracking-widest text-muted">models:/credit-risk@champion</p>
-      <ol className="flex flex-wrap items-center gap-1.5">
-        {steps.map((s, i) => (
-          <motion.li
-            key={s}
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={inView}
-            transition={{ delay: 0.1 + i * 0.1, ease }}
-            className="flex items-center gap-1.5"
-          >
-            <span
-              className={clsx(
-                "rounded-lg border px-2.5 py-1.5 font-mono text-[11px]",
-                i < 4 ? "border-accent/40 bg-accent/10 text-accent" : "border-line bg-surface/90 text-muted",
-              )}
-            >
-              {i + 1}. {s}
-            </span>
-            {i < steps.length - 1 && <span className="text-muted/50">→</span>}
-          </motion.li>
-        ))}
-      </ol>
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={inView}
-        transition={{ delay: 1 }}
-        className="mt-4 rounded-lg border border-line bg-surface/90 px-3 py-2 font-mono text-[11px] text-muted"
-      >
-        <span className="text-emerald-400">POST</span> /predict → <span className="text-fg">{"{ \"pd\": 0.07, \"decision\": \"aprobar\" }"}</span>
-      </motion.div>
-    </Frame>
+      ))}
+    </div>
   );
 }
 
@@ -282,10 +190,12 @@ function ProjectCard({ project, featured }: { project: Project; featured: boolea
               project.imageFit === "contain" ? "object-contain p-8" : "object-cover object-top",
             )}
           />
+        ) : project.visual === "chat" ? (
+          <ChatVisual />
+        ) : project.visual === "dashboard" ? (
+          <DashboardVisual />
         ) : (
-          { chat: <ChatVisual />, dashboard: <DashboardVisual />, match: <MatchVisual />, rag: <RagVisual />, pipeline: <PipelineVisual /> }[
-            project.visual ?? "chat"
-          ]
+          <ChartVisual />
         )}
       </div>
 

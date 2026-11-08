@@ -109,56 +109,39 @@ export type Project = {
   /** "contain" para ilustraciones/iconos, "cover" para capturas */
   imageFit?: "cover" | "contain";
   /** Visual generado si no hay imagen */
-  visual?: "chat" | "dashboard" | "match" | "rag" | "pipeline";
+  visual?: "chat" | "chart" | "dashboard";
   status?: string;
   link?: string;
 };
 
+// Solo proyectos desplegados.
 export const projects: Project[] = [
-  {
-    title: "Reporting financiero para cooperativas",
-    tag: "SaaS · Data",
-    status: "En producción · piloto",
-    description:
-      "Plataforma de reporting para cooperativas de ahorro y crédito reguladas por la SEPS (Ecuador). Sustituye un Power BI difícil de leer por 5 vistas orientadas a preguntas de negocio: cartera y riesgo, liquidez, rentabilidad y solidez, comparando cada entidad con su segmento. Datos públicos 2018-2026, exportación a Excel y 130+ tests automatizados. Desplegada en Google Cloud con un piloto en una cooperativa del Segmento 2.",
-    stack: ["Python", "Streamlit", "pandas", "Pytest", "Docker", "Google Cloud"],
-    visual: "dashboard",
-  },
-  {
-    title: "ATS con IA",
-    tag: "HR Tech · IA · Ávoris",
-    status: "En desarrollo",
-    description:
-      "Sistema de reclutamiento multi-tenant donde la IA es parte del flujo de decisión: análisis de CVs, matching candidato-vacante, preselección y explicación de decisiones, siempre con validación humana. Reglas de cumplimiento configurables por país (RGPD, EU AI Act, LOPDP).",
-    stack: ["LLMs", "Multi-tenant", "Human-in-the-loop", "RGPD / EU AI Act"],
-    visual: "match",
-  },
   {
     title: "Chatbot SaaS para negocios de servicios",
     tag: "SaaS · IA",
-    status: "En desarrollo",
+    status: "Desplegado",
     description:
-      "Asistente multi-tenant para salones de uñas y peluquerías por WhatsApp y web. Arquitectura híbrida: un wizard determinista gestiona reservas y catálogo (cero alucinaciones en precios y disponibilidad) y un LLM resuelve la conversación libre. Sincroniza las citas con Google y Apple Calendar.",
-    stack: ["FastAPI", "PostgreSQL", "SQLAlchemy", "Llama 3.3 (Groq)", "WhatsApp API", "Cloud Run", "Docker"],
+      "Plataforma multi-tenant para peluquerías y salones de uñas: asistente con LLM en WhatsApp Business, reservas automáticas y sincronización con Google y Apple Calendar.",
+    stack: ["FastAPI", "PostgreSQL", "LLM", "WhatsApp API", "Docker", "Cloud Run"],
     visual: "chat",
   },
   {
-    title: "CumplirIA",
-    tag: "RegTech · RAG",
-    status: "MVP",
+    title: "Reporting financiero para cooperativas",
+    tag: "SaaS · Data",
+    status: "En producción",
     description:
-      "Copiloto de cumplimiento normativo para los oficiales de cumplimiento de cooperativas ecuatorianas (SEPS/UAFE): responde con citas a la normativa a partir de un corpus regulatorio curado y flujos especializados.",
-    stack: ["RAG", "LLMs", "LlamaIndex / LangChain", "FastAPI", "Python"],
-    visual: "rag",
+      "Dashboards de cartera, liquidez, rentabilidad y solidez para cooperativas reguladas por la SEPS (Ecuador), comparando cada entidad con su segmento. Desplegado en Google Cloud.",
+    stack: ["Python", "Streamlit", "pandas", "Pytest", "Google Cloud"],
+    visual: "dashboard",
   },
   {
-    title: "Credit risk · pipeline de MLOps",
-    tag: "ML · MLOps · TFM",
+    title: "Modelo de credit scoring",
+    tag: "Data Science · TFM",
     status: "Trabajo Fin de Máster",
     description:
-      "Modelo de riesgo crediticio llevado a producción en 7 fases: datos, experimentación, gobierno, empaquetado, CI/CD, despliegue y monitorización. Registro de modelos con alias champion y API de predicción en contenedores.",
-    stack: ["Python", "LightGBM", "SHAP", "MLflow", "FastAPI", "Docker Compose"],
-    visual: "pipeline",
+      "Modelo de riesgo crediticio con pipeline de preprocesado sin fugas de datos, gradient boosting y explicabilidad con SHAP, servido como API con MLflow y Docker.",
+    stack: ["Python", "LightGBM", "SHAP", "MLflow", "FastAPI", "Docker"],
+    visual: "chart",
   },
 ];
 
