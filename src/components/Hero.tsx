@@ -6,6 +6,7 @@ import { ArrowDown, ArrowUpRight, Download, MapPin } from "lucide-react";
 import { profile } from "@/data/profile";
 import { asset } from "@/lib/asset";
 import { GitHubIcon, LinkedInIcon } from "./ui";
+import HeroCerts from "./Certifications";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.15 } } };
@@ -94,7 +95,11 @@ export default function Hero() {
             {profile.intro}
           </motion.p>
 
-          <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-3">
+          <motion.div variants={item} className="mt-7">
+            <HeroCerts />
+          </motion.div>
+
+          <motion.div variants={item} className="mt-7 flex flex-wrap items-center gap-3">
             <a
               href="#proyectos"
               className="group inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-semibold text-bg transition hover:shadow-[0_0_40px_-8px] hover:shadow-accent"
@@ -119,7 +124,7 @@ export default function Hero() {
             )}
           </motion.div>
 
-          <motion.div variants={item} className="mt-10 flex items-center gap-5 text-sm text-muted">
+          <motion.div variants={item} className="mt-8 flex items-center gap-5 text-sm text-muted">
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="size-4" /> {profile.location}
             </span>
@@ -138,7 +143,7 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease, delay: 0.35 }}
-          className="relative mx-auto w-64 sm:w-72 lg:w-full lg:max-w-sm"
+          className="relative mx-auto w-full max-w-md lg:max-w-none"
         >
           <div aria-hidden className="absolute -inset-[2px] overflow-hidden rounded-[calc(2rem+2px)]">
             <motion.div
@@ -151,11 +156,11 @@ export default function Hero() {
           <div aria-hidden className="absolute -inset-10 -z-10 rounded-full bg-accent/15 blur-3xl" />
           <div className="relative overflow-hidden rounded-[2rem] bg-surface">
             <img
-              src={asset("/img/profile.jpg")}
+              src={asset("/img/profile-2.jpg")}
               alt={`Retrato de ${profile.name}`}
-              width={540}
-              height={720}
-              className="aspect-[4/5] w-full object-cover grayscale-[25%] transition duration-700 hover:grayscale-0"
+              width={977}
+              height={550}
+              className="block h-auto w-full grayscale-[25%] transition duration-700 hover:grayscale-0"
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-bg/90 to-transparent p-5">
               <p className="font-display text-lg font-semibold">{profile.role}</p>

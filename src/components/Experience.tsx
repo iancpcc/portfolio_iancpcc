@@ -37,7 +37,10 @@ export default function Experience() {
                 <header className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h3 className="font-display text-xl font-semibold">{job.role}</h3>
-                    <p className="mt-0.5 text-accent">{job.company}</p>
+                    <p className="mt-0.5 text-accent">
+                      {job.company}
+                      {job.client && <span className="text-muted"> · consultor en <span className="text-fg">{job.client}</span></span>}
+                    </p>
                   </div>
                   <div className="flex items-center gap-2">
                     {job.current && (

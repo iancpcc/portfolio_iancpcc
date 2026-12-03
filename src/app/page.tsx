@@ -9,7 +9,7 @@ import Projects from "@/components/Projects";
 import Skills from "@/components/Skills";
 import Education from "@/components/Education";
 import Contact from "@/components/Contact";
-import CertStrip from "@/components/Certifications";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { profile } from "@/data/profile";
 
 export default function Home() {
@@ -24,7 +24,6 @@ export default function Home() {
       <Nav />
       <main id="main">
         <Hero />
-        <CertStrip />
         <About />
         <Experience />
         <Projects />
@@ -38,6 +37,7 @@ export default function Home() {
           <a href="#inicio" className="transition hover:text-fg">Volver arriba ↑</a>
         </div>
       </footer>
+      <WhatsAppButton />
     </MotionConfig>
   );
 }

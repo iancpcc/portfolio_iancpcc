@@ -12,6 +12,11 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/chris-chasi",
     github: "https://github.com/iancpcc",
   },
+  // WhatsApp: número en formato internacional sin "+", espacios ni guiones.
+  whatsapp: {
+    number: "593987001566",
+    message: "Hola Christian, he visto tu portfolio y me gustaría hablar contigo.",
+  },
   // Pon aquí la ruta a tu CV actualizado (p. ej. "/cv/Christian-Paul-CV.pdf") para mostrar el botón de descarga.
   cv: null as string | null,
   roles: ["aplicaciones web", "productos SaaS", "soluciones de datos", "productos con IA"],
@@ -30,6 +35,8 @@ export const profile = {
 
 export type Experience = {
   company: string;
+  /** Cliente final cuando el trabajo es de consultoría */
+  client?: string;
   role: string;
   period: string;
   location: string;
@@ -41,32 +48,37 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     company: "MinData",
+    client: "Ávoris",
     role: "Desarrollador de software",
     period: "Ago 2025 — Actualidad",
     location: "Madrid, España",
     current: true,
-    // Consultoría en Ávoris (grupo turístico). Revisa que puedas mencionar el cliente y añade métricas si las tienes.
     highlights: [
-      "Consultor en Ávoris: diseño y desarrollo de un ATS (reclutamiento) multi-tenant con IA — análisis de CVs, matching candidato-vacante y preselección con validación humana conforme al EU AI Act y al RGPD.",
-      "Impulso de la calidad del código: formación a los equipos de desarrollo, maquetación y diseño en SonarQube Cloud + Bitbucket y HTML semántico accesible.",
+      "Evolución de la plataforma web de las líneas de negocio de Ávoris (WelcomeBeds, Muchoviaje, Halcón Viajes, Tubillete) en productos de vuelos, coches de alquiler y SIMs.",
+      "Contenerización con Docker y pipelines de CI/CD; formación a los equipos de desarrollo, maquetación y diseño en SonarQube Cloud + Bitbucket y HTML semántico accesible.",
       "Trabajo ágil con Jira y desarrollo asistido por IA (spec-driven development).",
     ],
-    stack: ["IA generativa", "SonarQube Cloud", "Bitbucket", "Jira", "Accesibilidad"],
+    stack: ["Angular", "LLMs", "Docker", "CI/CD", "SonarQube Cloud", "Bitbucket", "Jira", "Accesibilidad"],
   },
   {
     company: "agap2 España",
+    client: "Ávoris",
     role: "Desarrollador front-end",
     period: "Jun 2024 — Jul 2025",
     location: "España",
-    // TODO: añade 2-3 logros concretos (idealmente con métricas).
-    highlights: [],
-    stack: [],
+    highlights: [
+      "Desarrollo front-end para varias líneas de negocio turísticas de Ávoris — WelcomeBeds, Muchoviaje, Halcón Viajes y Tubillete — en los productos de vuelos, coches de alquiler y SIMs.",
+      "Construcción de web components en Angular reutilizables entre marcas, documentados y probados de forma aislada en Storybook.",
+      "Gestión de estado reactiva con RxJS y Signals, y builds rápidos con Vite.",
+      "Calidad con tests unitarios en Jasmine y end-to-end con Playwright integrados en CI/CD.",
+    ],
+    stack: ["Angular", "Web Components", "Storybook", "RxJS", "Signals", "Vite", "Jasmine", "Playwright"],
   },
   {
     company: "Cooperativa Credil Ltda.",
     role: "Analista de TI",
     period: "Feb 2023 — Jun 2024",
-    location: "Izamba, Ecuador",
+    location: "Ecuador",
     highlights: [
       "Gestión de usuarios y accesos con Active Directory y SQL Server, mejorando la seguridad un 60%.",
       "Encriptación (TDE) y enmascaramiento de datos sensibles.",
@@ -79,7 +91,7 @@ export const experience: Experience[] = [
     company: "Cooperativa Credil Ltda.",
     role: "Analista de programación",
     period: "Feb 2023 — Feb 2024",
-    location: "Ambato, Ecuador",
+    location: "Ecuador",
     highlights: [
       "Dashboards financieros con Angular 17, Tailwind, Chart.js y Power BI.",
       "APIs REST con ASP.NET Core y JWT; optimización de consultas T-SQL.",
@@ -130,14 +142,14 @@ export const projects: Project[] = [
     tag: "SaaS · Data",
     status: "En producción",
     description:
-      "Dashboards de cartera, liquidez, rentabilidad y solidez para cooperativas reguladas por la SEPS (Ecuador), comparando cada entidad con su segmento. Desplegado en Google Cloud.",
+      "Dashboards de cartera, liquidez, rentabilidad y solidez para cooperativas reguladas por la SEPS (Ecuador), comparando cada entidad con su segmento.",
     stack: ["Python", "Streamlit", "pandas", "Pytest", "Google Cloud"],
     visual: "dashboard",
   },
   {
     title: "Modelo de credit scoring",
     tag: "Data Science · TFM",
-    status: "Trabajo Fin de Máster",
+    status: "Producción",
     description:
       "Modelo de riesgo crediticio con pipeline de preprocesado sin fugas de datos, gradient boosting y explicabilidad con SHAP, servido como API con MLflow y Docker.",
     stack: ["Python", "LightGBM", "SHAP", "MLflow", "FastAPI", "Docker"],
@@ -186,6 +198,8 @@ export const education = [
 
 export type Certification = {
   name: string;
+  /** Nombre corto para la fila del hero */
+  shortName?: string;
   issuer: string;
   date?: string;
   url?: string;
@@ -197,20 +211,23 @@ export type Certification = {
 export const certifications: Certification[] = [
   {
     name: "AWS Certified AI Practitioner",
+    shortName: "AWS AI Practitioner",
     issuer: "Amazon Web Services",
     url: "https://www.credly.com/badges/04e075d0-f5f8-4b68-8d8a-cf7144e09de2",
-    badge: "https://images.credly.com/images/4d4693bb-530e-4bca-9327-de07f3aa2348/linkedin_thumb_image.png",
+    badge: "https://images.credly.com/size/220x220/images/4d4693bb-530e-4bca-9327-de07f3aa2348/image.png",
     featured: true,
   },
   {
     name: "Manage Kubernetes in Google Cloud",
+    shortName: "Kubernetes · Google Cloud",
     issuer: "Google Cloud · Skill Badge",
     url: "https://www.credly.com/badges/ca632551-74d0-40c6-8290-a2f043f9bd88",
-    badge: "https://images.credly.com/images/20cd679d-43c3-460e-979a-8feba38eaba6/linkedin_thumb_image.png",
+    badge: "https://images.credly.com/size/220x220/images/20cd679d-43c3-460e-979a-8feba38eaba6/image.png",
     featured: true,
   },
   {
     name: "Data Science & Machine Learning",
+    shortName: "Data Science & ML · USFQ",
     issuer: "Universidad San Francisco de Quito",
     date: "Dic 2023",
     url: "https://www.acreditta.com/credential/d26b9a21-8fcf-403a-a98a-401acaedc9f6",
